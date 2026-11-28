@@ -9,9 +9,13 @@ from fastapi.responses import HTMLResponse, FileResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from contextlib import asynccontextmanager
 from engine import config, run, whatsapp_recipient
-BASE=Path(__file__).resolve().parent
-DATA=BASE/'runtime'; DATA.mkdir(exist_ok=True)
-DB=DATA/'jobs.sqlite'
+BASE = Path(__file__).resolve().parent
+
+# Use Vercel's writable temporary directory
+DATA = Path("/tmp/case-study-data")
+DATA.mkdir(parents=True, exist_ok=True)
+
+DB = DATA / 'jobs.sqlite'
 POOL=ThreadPoolExecutor(max_workers=1)
 PAGE_SIZE = 50
 def connect():
