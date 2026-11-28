@@ -13,7 +13,9 @@ from openpyxl.utils.exceptions import InvalidFileException
 from openpyxl.styles import Alignment,Font,PatternFill
 import requests
 BASE=Path(__file__).resolve().parent
-RUNTIME=BASE/'runtime';RUNTIME.mkdir(exist_ok=True)
+# Vercel allows temporary writes inside /tmp
+RUNTIME = Path("/tmp/case-study-runtime")
+RUNTIME.mkdir(parents=True, exist_ok=True)
 FIELDS=['Revenue','Manpower','Packaging','Power and Fuel','FC Rent','Equipment Rentals','Overheads']
 STATUS_MARKERS = {'Red': '🔴', 'Yellow': '🟡', 'Green': '🟢', 'Blue': '🔵'}
 ALIASES={'day': 'Day','date':'Day','fc':'FC','fc id':'FC','fulfilment centre':'FC','fulfillment center':'FC','revenue':'Revenue','manpower':'Manpower','manpower cost':'Manpower','packaging':'Packaging','packaging cost':'Packaging','power and fuel':'Power and Fuel','power fuel':'Power and Fuel','fc rent':'FC Rent','equipment rentals':'Equipment Rentals','overheads':'Overheads'}
